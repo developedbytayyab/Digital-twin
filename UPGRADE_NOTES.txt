@@ -1,0 +1,23 @@
+CONVEYOR DIGITAL TWIN — ENHANCED BUILD NOTES
+===========================================
+
+Enhancements in this build
+- Expanded synthetic physics signals: vibration proxy, belt slip, estimated DC power and accumulated energy.
+- Added bearing-wear and belt-slip fault scenarios.
+- Expanded Isolation Forest feature set to include vibration and belt slip, plus transparent demo rule flags for obvious high-vibration/slip/current/temperature cases.
+- Added richer dashboard KPIs and trend plots.
+- Improved UI micro-styling and clearer simulation-only wording.
+- Preserved the interactive Three.js conveyor scene and camera presets.
+
+IMPORTANT LIMITATIONS
+- All simulator data is synthetic. Vibration, belt-slip, power and condition-index values are demonstration estimates.
+- The condition index is a transparent heuristic, not a certified remaining-useful-life estimate.
+- Isolation Forest output is an anomaly flag/score, not a fault probability or proof of failure.
+- No ESP32 or motor-controller connection is implemented. Do not use this demo as an industrial safety controller.
+- The 3D scene loads Three.js from a CDN, so internet access is needed for the 3D rendering.
+
+Start on Windows
+  py -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  .\.venv\Scripts\python.exe train_model.py
+  .\.venv\Scripts\python.exe -m streamlit run app.py
